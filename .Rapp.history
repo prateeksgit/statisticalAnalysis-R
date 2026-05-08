@@ -1,0 +1,57 @@
+source("/Users/pratik/Documents/Analysis/statisticalAnalysis.R")
+install.packages(c(#
+  "dplyr",#
+  "tidyr",#
+  "ggplot2",#
+  "rstatix",#
+  "car"#
+))
+source("/Users/pratik/Documents/Analysis/statisticalAnalysis.R")
+source("/Users/pratik/Documents/Analysis/statisticalAnalysis.R")
+ggsave("figure1_boxplot_gender.pdf", fig1, width = 7, height = 5)#
+ggsave("figure2_boxplot_education.pdf", fig2, width = 8, height = 5)
+fig1 <- ggplot(data_long_plot, aes(x = gender, y = score, fill = gender)) +#
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +#
+  facet_wrap(~subject) +#
+  scale_fill_manual(values = c("female" = "#E69F00", "male" = "#56B4E9")) +#
+  labs(x = "Gender", y = "Score", fill = "Gender") +#
+  theme_minimal(base_size = 12) +#
+  theme(legend.position = "bottom")#
+ggsave("figure1_boxplot_gender.pdf", fig1, width = 7, height = 4.5)#
+#
+fig2 <- ggplot(data_long_plot, aes(x = parental_education, y = score, #
+                                    fill = parental_education)) +#
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +#
+  facet_wrap(~subject) +#
+  scale_fill_brewer(palette = "Set2") +#
+  labs(x = "Parental Level of Education", y = "Score", fill = "Education Level") +#
+  theme_minimal(base_size = 11) +#
+  theme(legend.position = "bottom",#
+        axis.text.x = element_text(angle = 20, hjust = 1))#
+ggsave("figure2_boxplot_education.pdf", fig2, width = 8, height = 4.5)
+fig1 <- ggplot(data_long_plot, aes(x = gender, y = score, fill = gender)) +#
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +#
+  facet_wrap(~subject) +#
+  scale_fill_manual(values = c("female" = "#E69F00", "male" = "#56B4E9")) +#
+  labs(x = "Gender", y = "Score", fill = "Gender") +#
+  theme_minimal(base_size = 12) +#
+  theme(legend.position = "bottom")#
+ggsave("figure1_boxplot_gender.pdf", fig1, width = 7, height = 4.5)#
+#
+fig2 <- ggplot(data_long_plot, aes(x = parental_education, y = score, #
+                                    fill = parental_education)) +#
+  geom_boxplot(alpha = 0.7, outlier.shape = 21) +#
+  facet_wrap(~subject) +#
+  scale_fill_brewer(palette = "Set2") +#
+  labs(x = "Parental Level of Education", y = "Score", fill = "Education Level") +#
+  theme_minimal(base_size = 11) +#
+  theme(legend.position = "bottom",#
+        axis.text.x = element_text(angle = 20, hjust = 1))#
+ggsave("figure2_boxplot_education.pdf", fig2, width = 8, height = 4.5)
+clear
+str(data_wide)
+gender_summary
+str(data_raw)
+head(data_raw)
+nrow(data_wide)
+str(data_wide)
